@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>POWER CORE — Universal Battery System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080b12;--panel:#111824;--panel2:#172333;--blue:#39c8ff;--orange:#ff8b38;--green:#51efa5;--text:#edf5ff;--muted:#8a9bb0;--border:#26384c}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#1b344a22 1px,transparent 1px),linear-gradient(90deg,#1b344a22 1px,transparent 1px);background-size:40px 40px}
+a{color:var(--blue);text-decoration:none}a:hover{color:white}
+.orbit{font-family:Orbitron,sans-serif}
+nav{position:sticky;top:0;z-index:10;background:#080b12ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:15px 6%;gap:15px}
+.logo{font:800 17px Orbitron;color:var(--blue);letter-spacing:2px}.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:11px}.navlinks a{color:var(--muted)}
+.hero{min-height:570px;padding:90px 8%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;background:radial-gradient(ellipse at 75% 40%,#087bb52b,transparent 55%)}
+.eyebrow{color:var(--orange);font:600 11px Orbitron;letter-spacing:3px}
+h1{font:900 clamp(38px,6vw,76px)/1.12 Orbitron;margin:18px 0}h1 span{color:var(--blue);text-shadow:0 0 30px #39c8ff66}
+.hero p{color:var(--muted);max-width:570px}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;background:var(--blue);color:#06111b;font-weight:800;border:0;margin:10px 8px 0 0;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #39c8ff66;color:#06111b}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.battery{border:1px solid #39c8ff66;border-radius:25px;padding:35px;background:linear-gradient(145deg,#172b40,#0c131e);box-shadow:0 0 55px #39c8ff19;text-align:center}
+.battery-icon{font-size:100px;filter:drop-shadow(0 0 20px #39c8ff88)}.battery h2{font:800 20px Orbitron;color:var(--blue)}.battery .big{font:900 48px Orbitron}.battery small{color:var(--muted)}
+section{padding:65px 8%;scroll-margin-top:70px}.section-head{margin-bottom:30px}.section-head h2{font:800 clamp(22px,3vw,34px) Orbitron;margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.accent{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);padding:22px;border-radius:12px;transition:.2s}.card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.stat{font:800 30px Orbitron;color:var(--blue)}.card h3{margin:8px 0;font-size:15px}.muted{color:var(--muted);font-size:13px}
+#shopping{background:#0b111b}.progress-wrap{background:var(--panel2);height:9px;border-radius:10px;overflow:hidden;margin:12px 0 25px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.3s}
+.group-title{font:700 15px Orbitron;color:var(--orange);padding:20px 0 10px;border-bottom:1px solid var(--border)}
+.item{display:flex;gap:13px;align-items:flex-start;padding:15px 8px;border-bottom:1px solid #26384c88}
+.item input{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex-shrink:0}.item label{flex:1;cursor:pointer}.item label strong{display:block;font-size:14px}.item label small{display:block;color:var(--muted);font-size:12px}.item.done label strong{text-decoration:line-through;color:var(--muted)}.item a{font-size:11px;display:inline-block;margin-top:5px}
+.tag{display:inline-block;font-size:10px;letter-spacing:1px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;color:var(--green)}.tag.warn{color:var(--orange)}
+.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:650px;margin:auto}
+.node{width:100%;max-width:480px;padding:18px;text-align:center;border:1px solid var(--blue);background:linear-gradient(120deg,#102438,#101b29);border-radius:10px}
+.node strong{font:700 14px Orbitron;color:var(--blue)}.node small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.arrow{color:var(--orange);font-size:23px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.split .node{max-width:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.step{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:10px}.number{font:800 28px Orbitron;color:var(--orange)}.step h3{font-size:15px}.step p{font-size:13px;color:var(--muted)}
+.warning{border:1px solid #ff8b3866;background:#ff8b380c;border-radius:10px;padding:20px;margin-top:25px}.warning h3{color:var(--orange);font:700 15px Orbitron}.warning p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--border);padding:35px 8%;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:65px}.navlinks{gap:10px;font-size:10px}.logo{font-size:13px}.split{grid-template-columns:1fr}section{padding:50px 6%}}
+</style>
+</head>
+<body>
+<nav><div class="logo">POWER<span>CORE</span>_4S</div><div class="navlinks"><a href="#overview">OVERVIEW</a><a href="#specs">SPECS</a><a href="#shopping">SHOPPING</a><a href="#architecture">CIRCUIT</a><a href="#build">BUILD</a></div></nav>
+<header class="hero" id="overview">
+ <div><div class="eyebrow">DIY ENERGY SYSTEM // PROJECT 001</div><h1>PORTABLE<br><span>POWER CORE</span></h1>
+ <p>A custom-built 4S2P lithium-ion battery system. Eight removable 21700 cells, integrated battery management, universal XT30 power output and regulated USB charging ports.</p>
+ <a class="btn" href="#shopping">SHOPPING LIST ↓</a><a class="btn secondary" href="#architecture">EXPLORE SYSTEM</a>
+ <p class="muted orbit" style="font-size:10px;margin-top:35px">STATUS: DESIGN PHASE // HARDWARE NOT YET ASSEMBLED</p></div>
+ <div class="battery"><div class="battery-icon">🔋</div><h2>ENERGY CORE</h2><div class="big">187.2</div><div class="orbit" style="color:var(--orange)">WATT HOURS</div><small>4S2P // 8 × 21700 CELLS</small></div>
+</header>
+<section id="specs"><div class="section-head"><div class="eyebrow">01 // SYSTEM TELEMETRY</div><h2>POWER <span class="accent">SPECIFICATIONS</span></h2><p>Technical specifications of the planned portable battery system.</p></div>
+<div class="grid">
+ <div class="card"><div class="stat">4S2P</div><h3>Cell configuration</h3><div class="muted">4 series groups, 2 parallel cells per group.</div></div>
+ <div class="card"><div class="stat">13Ah</div><h3>Capacity</h3><div class="muted">13,000 mAh nominal capacity.</div></div>
+ <div class="card"><div class="stat">14.4V</div><h3>Nominal voltage</h3><div class="muted">16.8 V fully charged.</div></div>
+ <div class="card"><div class="stat">15A</div><h3>BMS limit</h3><div class="muted">DALY continuous discharge rating.</div></div>
+ <div class="card"><div class="stat">5V</div><h3>USB output</h3><div class="muted">Regulated USB-A and USB-C outputs.</div></div>
+ <div class="card"><div class="stat">16.8V</div><h3>Charging voltage</h3><div class="muted">4S lithium-ion CC/CV charger.</div></div>
+</div></section>
+<section id="shopping"><div class="section-head"><div class="eyebrow">02 // ACQUISITION DATABASE</div><h2>SHOPPING <span class="accent">LIST</span></h2><p>Every component required for the battery project.</p></div>
+<div class="card">
+ <div style="display:flex;justify-content:space-between"><strong class="orbit" style="font-size:12px">PURCHASE PROGRESS</strong><strong id="counter" style="color:var(--green)">0 / 12</strong></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div><div id="checklist">
+ <div class="group-title">01 / TINYTRONICS — CART ITEMS</div>
+  <div class="item"><input type="checkbox"><label><strong>DALY BMS Li-ion-Li-Po Protection Circuit — 4S 15A with Balancing (SKU 005102) × 1</strong><small><b>What it does:</b> This is the pack's electronic safety controller. It monitors the four series cell groups and disconnects the protected output if it detects conditions such as over-charge, over-discharge or a short circuit. Its balancing function helps bring the series groups toward similar voltages during charging, reducing cell-group drift over time. <b>Limits:</b> this model is for a 4S lithium-ion/lithium-polymer pack, has a 15 A maximum continuous discharge rating and a 16.8 V maximum charging voltage. It is not a charger, fuse, fuel gauge or substitute for correct wiring. Follow the exact datasheet for B-, B1…B+ sense-wire order and P-/P+ or separate charge-port connections. Never guess the pinout. Screenshot cart price: €8.00. <Cite ref="turn310342search0"/><a href="https://www.tinytronics.nl/en/power/bms-and-chargers/bms/daly-bms-li-ion-li-po-protection-circuit-4s-15a-with-balancing" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="item"><input type="checkbox"><label><strong>1 × 21700 Battery Holder for PCB (SKU 004700) × 10</strong><small><b>What they do:</b> Each holder mechanically retains one standard flat-top or button-top 20700/21700 cell and brings its two terminals out to solder pins. They make cells removable instead of permanently spot-welding nickel strips. <b>Quantity:</b> the cart shows 10 holders, while this 4S2P design uses 8 cells/holders, leaving 2 spares. <b>Important:</b> the holder is not a complete battery interconnect or protection system. Confirm contact resistance/current capability and design robust series/parallel bus connections; the product page does not specify a safe pack-current rating. Protected 21700 cells may not fit. <Cite ref="turn911875search9"/> Screenshot unit price: €1.80.</small><a href="https://www.tinytronics.nl/en/power/battery-holders-and-clips/21700/1x-21700-battery-holder-for-pcb" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="item"><input type="checkbox"><label><strong>Metal Push Button 16mm — Reset — Blue LED (SKU 007851) × 1</strong><small><b>What it does:</b> This is a spring-return momentary button: it only makes contact while pressed, then returns. It can provide a user input to a separate control circuit (for example, a reset or display-enable circuit); it is <b>not</b> a latching main battery on/off switch. The blue LED is a separate indicator powered at 3–6 V and draws about 15 mA; its built-in resistor simplifies LED wiring. The switch contacts are rated up to 3 A resistive, but that does not make it suitable for interrupting the battery's main 15 A output. Connect the LED only to a suitable 3–6 V supply. <Cite ref="turn911875search0"/> Screenshot cart price: €3.00.</small><a href="https://www.tinytronics.nl/en/switches/manual-switches/push-buttons-and-switches/metal-push-button-16mm-reset-with-3-6v-blue-led" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="item"><input type="checkbox"><label><strong>Voltage Meter with Segment Display — Blue — Small (SKU 000537) × 1</strong><small><b>What it does:</b> Displays the battery pack's overall voltage as a quick visual check. It has a three-digit display with one decimal place, consumes less than 20 mA and can measure 0–100 V when its power and sense wires are separate, or 4–40 V when powered from the measured source. A 4S pack (about 12–16.8 V over its normal operating range) is within the latter range. <b>Limitation:</b> it measures total pack voltage, not each of the four series groups; it cannot replace the BMS or detect one weak group by itself. Use the manufacturer's wiring diagram and avoid leaving it powered if standby drain matters. <Cite ref="turn911875search1"/> Screenshot cart price: €2.50.</small><a href="https://www.tinytronics.nl/en/tools-and-mounting/measuring/measuring-modules/voltage-meter-with-segment-display-blue-small" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="item"><input type="checkbox"><label><strong>DC-DC Buck Converter Fast Charge Module 10.5–30V — 3A (SKU 004122) × 1</strong><small><b>What it does:</b> This is a DC-DC buck (step-down) converter. It takes the pack's higher, changing DC voltage and converts it to a regulated USB output for phones and other USB devices. Its IP6518 controller supports USB fast-charge negotiation; it defaults to 5 V and can select supported output voltages from 3–20 V. The stated maximum is 3 A / 45 W, subject to the negotiated profile and input conditions. Input range is 10.5–32 V; the 4S pack's nominal 14.4 V and full 16.8 V are in range. <b>Use only one USB-A or USB-C socket at a time.</b> It has temperature, short-circuit, over/under-voltage and over-current protections, but still needs correct polarity, wiring and ventilation. This is a USB output converter, not the 4S battery charger. <Cite ref="turn911875search8"/> Screenshot cart price: €8.00.</small><a href="https://www.tinytronics.nl/en/power/voltage-converters/buck-%28step-down%29-converters/dc-dc-buck-converter-fast-charge-module-10.5-30v-3a" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="item"><input type="checkbox"><label><strong>DC Jack Metal 5.5 × 2.1mm — Female — Mount — DC-099-1 (SKU 001201) × 1</strong><small><b>What it does:</b> Provides a panel-mounted female 5.5 × 2.1 mm socket so the external 16.8 V charger can connect to the enclosure without loose wires. It is a passive connector: it does not regulate voltage, control charging or protect the cells. TinyTronics lists a 24 V DC / 5 A maximum, so the proposed 4 A charger is below the nominal current rating, but connector quality, polarity and wiring still matter. The jack's centre/outer polarity must match the charger and the correct BMS charge path. <Cite ref="turn911875search4"/> Screenshot cart price: €0.75.</small><a href="https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack/dc-jack-metal-5.5mm-female-dc-099" target="_blank" rel="noopener">Product page ↗</a></label></div>
+  <div class="group-title">02 / OTHER REQUIRED HARDWARE</div>
+  <div class="item"><input type="checkbox"><label><strong>XT30 Male + Female Connector Pair</strong><small><b>What it does:</b> The XT30 pair forms the detachable high-current DC output for compatible external equipment. One half is fitted to the battery enclosure and the mating half to the load cable. It provides a compact, polarized connection that helps prevent accidental reverse insertion. It does not reduce or regulate the battery voltage: the output follows the pack voltage (roughly 12–16.8 V, depending on state of charge). Choose genuine connectors and wire sized for the fuse and expected current; confirm polarity with a meter before connecting equipment. Do not treat the connector's advertised current rating as permission to exceed the BMS or cell limits.</small></label></div>
+  <div class="item"><input type="checkbox"><label><strong>Main DC Battery Fuse + Holder</strong><small><b>What it does:</b> A correctly selected fuse is a sacrificial safety link that opens if excessive current flows, helping prevent overheated wires and fire during a fault. Install it close to the battery positive output so as much of the cable as possible is protected. The fuse must be DC-rated for a voltage above the fully charged pack voltage (16.8 V), have an adequate interrupt rating for a lithium battery fault, and be coordinated with the thinnest wire, connector and load. Do not simply choose a 15 A fuse because the BMS is rated 15 A; a qualified builder should calculate the correct fuse and wire combination. The BMS is electronic protection; the fuse is independent physical overcurrent protection.</small><span class="tag warn">SAFETY COMPONENT</span></label></div>
+  <div class="item"><input type="checkbox"><label><strong>Silicone Wire + Heat Shrink</strong><small><b>What it does:</b> Silicone-insulated wire carries current between the cells, BMS, fuse, output connectors and converter. Silicone insulation stays flexible over a wide temperature range, which is useful in a compact enclosure. Wire gauge must be selected for current, length, allowable voltage drop, bundling and temperature—not guessed from appearance. Heat-shrink tubing insulates solder joints and exposed conductors, reduces abrasion and provides strain relief when used correctly. It is not a substitute for proper spacing, cell insulation rings, secure mechanical support or a fuse.</small></label></div>
+<div class="group-title">03 / NKON — BATTERY CELLS</div>
+ <div class="item"><input type="checkbox"><label><strong>8 × FEB INR21700G-68E 6500mAh</strong><small><b>What they do:</b> These eight rechargeable 21700 lithium-ion cells store the energy. In a 4S2P arrangement, two cells are connected in parallel in each group (capacity adds), and four groups are connected in series (voltage adds). With 6.5 Ah cells, the pack is nominally 13 Ah; at 3.6 V nominal per cell it is 14.4 V and about 187.2 Wh. The cell listing specifies 3.6 V nominal, 6.5 Ah, 13 A maximum continuous discharge and no built-in protection. Cells in each parallel group should be the same model, condition and closely matched voltage. Do not mix old/new or mismatched cells. <Cite ref="turn911875search6"/> The cell's 13 A rating is not the pack rating: the BMS limits this design to 15 A continuous.</small><a href="https://www.nkon.nl/en/feb-inr21700g-68e-6500mah-13a-terrae.html" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="group-title">04 / AMAZON — CHARGING</div>
+ <div class="item"><input type="checkbox"><label><strong>Enerpower 4S 16.8V 4A Charger</strong><small><b>What it does:</b> This is the external charger for the whole 4S lithium-ion pack. A correct 4S lithium-ion charger uses CC/CV: it first supplies controlled constant current, then holds the final 16.8 V constant while current tapers. The target 16.8 V is 4 × 4.2 V, the full-charge voltage for standard 4.2 V lithium-ion cells. The listed 4 A charger is below the BMS product's listed 8 A maximum charge-current limit, but the cells, wiring, connector and exact BMS documentation must all permit the chosen charge current. Confirm the charger's output polarity and connector, and route it through the BMS's designated charging terminals. Never connect a charger directly to arbitrary cell terminals. <Cite ref="turn310342search0"/> The charger's exact model specifications should be checked against its label/manual before use.</small><a href="https://www.amazon.nl/-/en/Enerpower-charger-Li-Ion-batteries-14-4V-14-8V/dp/B09MM72B93" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="group-title">05 / ENCLOSURE & MECHANICAL</div>
+ <div class="item"><input type="checkbox"><label><strong>Battery Enclosure + Mounting Hardware</strong><small><b>What it does:</b> The enclosure protects the battery from accidental contact, dropped objects, dust and mechanical damage. It must securely retain all eight cells and the PCB holders, prevent conductive parts from touching the cells, protect the BMS and converter, and provide strain relief where cables enter/leave. Include insulation between cells and the enclosure, secure mounting for the fuse and connectors, and enough space for wiring and heat dissipation. Do not make it airtight around components that can warm up; do not allow screws or sharp edges to reach cell wrappers. The enclosure is part of the electrical safety design, not just a cosmetic case.</small></label></div>
+ </div>
+ <p class="muted">Shopping progress is saved in this browser.</p><button class="btn secondary" onclick="resetList()">RESET CHECKLIST</button>
+</div></section>
+<section id="architecture"><div class="section-head"><div class="eyebrow">03 // ELECTRICAL ARCHITECTURE</div><h2>POWER <span class="accent">DISTRIBUTION</span></h2><p>Universal battery output and charging architecture.</p></div>
+<div class="diagram">
+ <div class="node"><strong>8 × 21700 LI-ION CELLS</strong><small>4S2P // 14.4 V nominal // 16.8 V maximum</small></div><div class="arrow">↓</div>
+ <div class="node"><strong>DALY 4S BMS</strong><small>Cell balancing and battery protection</small></div><div class="arrow">↓</div>
+ <div class="node" style="border-color:var(--orange)"><strong style="color:var(--orange)">MAIN DC FUSE</strong><small>Additional physical protection on the main positive output</small></div><div class="arrow">↓</div>
+ <div class="node"><strong>PROTECTED POWER DISTRIBUTION</strong><small>Protected battery output</small></div><div class="arrow">↓</div>
+ <div class="split">
+  <div class="node"><strong>XT30 MAIN OUTPUT</strong><small>12–16.8 V battery voltage. Universal external DC power connection.</small></div>
+  <div class="node"><strong>DC-DC BUCK CONVERTER (SKU 004122)</strong><small>USB-A or USB-C output; 5 V default, up to 3 A / 45 W depending on charging protocol. Use one port at a time.</small></div>
+ </div><div class="arrow">↓</div>
+ <div class="split">
+  <div class="node"><strong>EXTERNAL EQUIPMENT</strong><small>Devices compatible with the battery's voltage and current limits.</small></div>
+  <div class="node"><strong>USB DEVICES</strong><small>5 V USB-powered electronics and accessories.</small></div>
+ </div>
+</div>
+<div class="warning"><h3>⚠ RATINGS AND DESIGN CHECK</h3><p>Do not assume the system can deliver 15 A continuously just because the BMS says 15 A: the fuse, cell interconnects, holder contacts, wire, XT30 connectors and enclosure temperature must all support the intended load. The holders' current rating is not specified on the product page, so their suitability for a 15 A pack must be verified before use. The 15 A BMS limit also does not mean every load is safe. Have a qualified lithium-ion battery builder verify the cell layout, BMS wiring, fuse, charger, insulation and thermal design before assembly or use.</p></div>
+<div class="warning"><h3>⚡ SEPARATE CHARGING CIRCUIT</h3><p>16.8 V CC/CV charger → panel-mounted DC barrel jack → designated DALY BMS charging terminals. Confirm whether the exact BMS uses a common-port or separate-port configuration. Do not bypass the BMS or connect the charging jack directly to arbitrary cell terminals.</p></div>
+<div class="warning"><h3>IMPORTANT: REMOVABLE CELL HOLDERS</h3><p>The eight holders provide removable access to the cells. Their contact resistance, PCB traces, electrical connections and current ratings must be verified for the intended pack current. The holders themselves do not automatically provide safe series and parallel interconnections. Include proper insulation and mechanical retention.</p></div>
+</section>
+<section id="build"><div class="section-head"><div class="eyebrow">04 // CONSTRUCTION PROTOCOL</div><h2>BUILD <span class="accent">SEQUENCE</span></h2><p>Planned assembly and validation workflow.</p></div>
+<div class="steps">
+ <div class="step"><div class="number">01</div><h3>Cell preparation</h3><p>Verify cell condition, matching, polarity and specifications.</p></div>
+ <div class="step"><div class="number">02</div><h3>Cell holders</h3><p>Install all eight PCB holders. Check contacts, retention and current capability.</p></div>
+ <div class="step"><div class="number">03</div><h3>BMS integration</h3><p>Identify all cell-sense, battery and protected output terminals from the exact DALY documentation.</p></div>
+ <div class="step"><div class="number">04</div><h3>Main fuse and XT30</h3><p>Verify fuse selection, polarity, wire gauge and XT30 current rating before connecting the main output.</p></div>
+ <div class="step"><div class="number">05</div><h3>Charging input</h3><p>Install the DC barrel socket and connect it to the correct BMS charging path.</p></div>
+ <div class="step"><div class="number">06</div><h3>USB power module</h3><p>Integrate the DFR0758 and verify regulated output voltage and load limits.</p></div>
+ <div class="step"><div class="number">07</div><h3>Voltage monitoring</h3><p>Install the voltage display and momentary push button with appropriate protection.</p></div>
+ <div class="step"><div class="number">08</div><h3>Final validation</h3><p>Perform polarity, voltage, charging, current, temperature and protection tests.</p></div>
+</div>
+<div class="warning"><h3>⚠ BATTERY SAFETY</h3><p>This pack stores approximately 187 Wh of energy. A BMS does not replace a correctly selected physical fuse. Do not solder directly to bare lithium-ion cells. Use suitable cell interconnections, insulation and mechanical retention. Have the pack assembled and inspected by a qualified battery builder if you are not trained in lithium-ion construction.</p></div>
+</section>
+<footer><div class="logo">POWER<span>CORE</span>_4S</div><p>UNIVERSAL PORTABLE BATTERY SYSTEM</p><p>187.2 Wh // 4S2P // XT30 MAIN OUTPUT // USB 5V</p><p>ENGINEERED TO POWER. BUILT TO EXPLORE.</p><p>PROJECT DESIGN DOCUMENT — NOT A VERIFIED WIRING SCHEMATIC.</p></footer>
+<script>
+const checks=[...document.querySelectorAll('#checklist input')];
+const saved=JSON.parse(localStorage.getItem('powercore-checks')||'[]');
+checks.forEach((box,i)=>{
+ box.checked=!!saved[i];
+ box.closest('.item').classList.toggle('done',box.checked);
+ box.addEventListener('change',()=>{
+  box.closest('.item').classList.toggle('done',box.checked);
+  updateProgress();
+ });
+});
+function updateProgress(){
+ const completed=checks.filter(c=>c.checked).length;
+ document.getElementById('counter').textContent=completed+' / '+checks.length;
+ document.getElementById('progress').style.width=(completed/checks.length*100)+'%';
+ localStorage.setItem('powercore-checks',JSON.stringify(checks.map(c=>c.checked)));
+}
+function resetList(){
+ if(!confirm('Reset the entire shopping checklist?'))return;
+ checks.forEach(c=>{c.checked=false;c.closest('.item').classList.remove('done');});
+ updateProgress();
+}
+updateProgress();
+</script>
+</body>
+</html>

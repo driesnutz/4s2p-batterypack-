@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>POWER CORE — Universal Battery System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080b12;--panel:#111824;--panel2:#172333;--blue:#39c8ff;--orange:#ff8b38;--green:#51efa5;--text:#edf5ff;--muted:#8a9bb0;--border:#26384c}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#1b344a22 1px,transparent 1px),linear-gradient(90deg,#1b344a22 1px,transparent 1px);background-size:40px 40px}
+a{color:var(--blue);text-decoration:none}a:hover{color:white}
+.orbit{font-family:Orbitron,sans-serif}
+nav{position:sticky;top:0;z-index:10;background:#080b12ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:15px 6%;gap:15px}
+.logo{font:800 17px Orbitron;color:var(--blue);letter-spacing:2px}.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:11px}.navlinks a{color:var(--muted)}
+.hero{min-height:570px;padding:90px 8%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;background:radial-gradient(ellipse at 75% 40%,#087bb52b,transparent 55%)}
+.eyebrow{color:var(--orange);font:600 11px Orbitron;letter-spacing:3px}
+h1{font:900 clamp(38px,6vw,76px)/1.12 Orbitron;margin:18px 0}h1 span{color:var(--blue);text-shadow:0 0 30px #39c8ff66}
+.hero p{color:var(--muted);max-width:570px}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;background:var(--blue);color:#06111b;font-weight:800;border:0;margin:10px 8px 0 0;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #39c8ff66;color:#06111b}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.battery{border:1px solid #39c8ff66;border-radius:25px;padding:35px;background:linear-gradient(145deg,#172b40,#0c131e);box-shadow:0 0 55px #39c8ff19;text-align:center}
+.battery-icon{font-size:100px;filter:drop-shadow(0 0 20px #39c8ff88)}.battery h2{font:800 20px Orbitron;color:var(--blue)}.battery .big{font:900 48px Orbitron}.battery small{color:var(--muted)}
+section{padding:65px 8%;scroll-margin-top:70px}.section-head{margin-bottom:30px}.section-head h2{font:800 clamp(22px,3vw,34px) Orbitron;margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.accent{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);padding:22px;border-radius:12px;transition:.2s}.card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.stat{font:800 30px Orbitron;color:var(--blue)}.card h3{margin:8px 0;font-size:15px}.muted{color:var(--muted);font-size:13px}
+#shopping{background:#0b111b}.progress-wrap{background:var(--panel2);height:9px;border-radius:10px;overflow:hidden;margin:12px 0 25px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.3s}
+.group-title{font:700 15px Orbitron;color:var(--orange);padding:20px 0 10px;border-bottom:1px solid var(--border)}
+.item{display:flex;gap:13px;align-items:flex-start;padding:15px 8px;border-bottom:1px solid #26384c88}
+.item input{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex-shrink:0}.item label{flex:1;cursor:pointer}.item label strong{display:block;font-size:14px}.item label small{display:block;color:var(--muted);font-size:12px}.item.done label strong{text-decoration:line-through;color:var(--muted)}.item a{font-size:11px;display:inline-block;margin-top:5px}
+.tag{display:inline-block;font-size:10px;letter-spacing:1px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;color:var(--green)}.tag.warn{color:var(--orange)}
+.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:650px;margin:auto}
+.node{width:100%;max-width:480px;padding:18px;text-align:center;border:1px solid var(--blue);background:linear-gradient(120deg,#102438,#101b29);border-radius:10px}
+.node strong{font:700 14px Orbitron;color:var(--blue)}.node small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.arrow{color:var(--orange);font-size:23px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.split .node{max-width:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.step{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:10px}.number{font:800 28px Orbitron;color:var(--orange)}.step h3{font-size:15px}.step p{font-size:13px;color:var(--muted)}
+.warning{border:1px solid #ff8b3866;background:#ff8b380c;border-radius:10px;padding:20px;margin-top:25px}.warning h3{color:var(--orange);font:700 15px Orbitron}.warning p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--border);padding:35px 8%;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:65px}.navlinks{gap:10px;font-size:10px}.logo{font-size:13px}.split{grid-template-columns:1fr}section{padding:50px 6%}}
+</style>
+</head>
+<body>
+<nav><div class="logo">POWER<span>CORE</span>_4S</div><div class="navlinks"><a href="#overview">OVERVIEW</a><a href="#specs">SPECS</a><a href="#shopping">SHOPPING</a><a href="#architecture">CIRCUIT</a><a href="#build">BUILD</a></div></nav>
+<header class="hero" id="overview">
+ <div><div class="eyebrow">DIY ENERGY SYSTEM // PROJECT 001</div><h1>PORTABLE<br><span>POWER CORE</span></h1>
+ <p>A custom-built 4S2P lithium-ion battery system. Eight removable 21700 cells, integrated battery management, universal XT30 power output and regulated USB charging ports.</p>
+ <a class="btn" href="#shopping">SHOPPING LIST ↓</a><a class="btn secondary" href="#architecture">EXPLORE SYSTEM</a>
+ <p class="muted orbit" style="font-size:10px;margin-top:35px">STATUS: DESIGN PHASE // HARDWARE NOT YET ASSEMBLED</p></div>
+ <div class="battery"><div class="battery-icon">🔋</div><h2>ENERGY CORE</h2><div class="big">187.2</div><div class="orbit" style="color:var(--orange)">WATT HOURS</div><small>4S2P // 8 × 21700 CELLS</small></div>
+</header>
+<section id="specs"><div class="section-head"><div class="eyebrow">01 // SYSTEM TELEMETRY</div><h2>POWER <span class="accent">SPECIFICATIONS</span></h2><p>Technical specifications of the planned portable battery system.</p></div>
+<div class="grid">
+ <div class="card"><div class="stat">4S2P</div><h3>Cell configuration</h3><div class="muted">4 series groups, 2 parallel cells per group.</div></div>
+ <div class="card"><div class="stat">13Ah</div><h3>Capacity</h3><div class="muted">13,000 mAh nominal capacity.</div></div>
+ <div class="card"><div class="stat">14.4V</div><h3>Nominal voltage</h3><div class="muted">16.8 V fully charged.</div></div>
+ <div class="card"><div class="stat">15A</div><h3>BMS limit</h3><div class="muted">DALY continuous discharge rating.</div></div>
+ <div class="card"><div class="stat">5V</div><h3>USB output</h3><div class="muted">Regulated USB-A and USB-C outputs.</div></div>
+ <div class="card"><div class="stat">16.8V</div><h3>Charging voltage</h3><div class="muted">4S lithium-ion CC/CV charger.</div></div>
+</div></section>
+<section id="shopping"><div class="section-head"><div class="eyebrow">02 // ACQUISITION DATABASE</div><h2>SHOPPING <span class="accent">LIST</span></h2><p>Every component required for the battery project.</p></div>
+<div class="card">
+ <div style="display:flex;justify-content:space-between"><strong class="orbit" style="font-size:12px">PURCHASE PROGRESS</strong><strong id="counter" style="color:var(--green)">0 / 12</strong></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div><div id="checklist">
+ <div class="group-title">01 / TINYTRONICS — ELECTRONICS</div>
+ <div class="item"><input type="checkbox"><label><strong>DALY 4S 15A BMS — SKU 005102</strong><small>Battery protection and balancing circuit. Verify exact charge/discharge specifications.</small><a href="https://www.tinytronics.nl/en" target="_blank" rel="noopener">TinyTronics ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>8 × 21700 PCB Battery Holders</strong><small>Individual removable cell holders for easy cell access and replacement. Verify holder contact ratings and electrical configuration.</small><a href="https://www.tinytronics.nl/en/power/battery-holders-and-clips/21700/1x-21700-battery-holder-for-pcb" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>Red Segment Voltage Meter</strong><small>Digital battery voltage display.</small><a href="https://www.tinytronics.nl/en/tools-and-mounting/measuring/measuring-modules/voltage-meter-with-segment-display-red" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>Momentary Push Button</strong><small>Manual activation of the voltage display to reduce standby drain.</small><a href="https://www.tinytronics.nl/en/switches/manual-switches/push-buttons-and-switches" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>DFRobot DFR0758 USB Module</strong><small>Regulated 5 V USB-A and USB-C output. Shared 3 A maximum; check simultaneous-port restrictions.</small><a href="https://www.tinytronics.nl/en" target="_blank" rel="noopener">TinyTronics ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>Panel Mount 5.5 × 2.1 mm DC Barrel Jack</strong><small>Charging input connection to the designated BMS charging path.</small><a href="https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>XT30 Male + Female Connector Pair</strong><small>Main universal battery power output. Detachable connection for external equipment.</small><a href="https://www.tinytronics.nl/en/cables-and-connectors/connectors" target="_blank" rel="noopener">TinyTronics ↗</a></label></div>
+ <div class="item"><input type="checkbox"><label><strong>Main DC Battery Fuse + Holder</strong><small>Additional short-circuit protection. Select rating, voltage and interrupt capability according to wiring and system requirements.</small><span class="tag warn">SAFETY COMPONENT</span></label></div>
+ <div class="item"><input type="checkbox"><label><strong>Silicone Wire + Heat Shrink</strong><small>Appropriately rated wiring, insulation and cable protection.</small></label></div>
+ <div class="group-title">02 / NKON — BATTERY CELLS</div>
+ <div class="item"><input type="checkbox"><label><strong>8 × FEB INR21700G-68E 6500mAh</strong><small>21700 lithium-ion cells. Four series groups with two parallel cells each.</small><a href="https://www.nkon.nl/en/feb-inr21700g-68e-6500mah-13a-terrae.html" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="group-title">03 / AMAZON — CHARGING</div>
+ <div class="item"><input type="checkbox"><label><strong>Enerpower 4S 16.8V 4A Charger</strong><small>CC/CV charger for 4S lithium-ion packs. Verify polarity, connector and BMS compatibility.</small><a href="https://www.amazon.nl/-/en/Enerpower-charger-Li-Ion-batteries-14-4V-14-8V/dp/B09MM72B93" target="_blank" rel="noopener">Product page ↗</a></label></div>
+ <div class="group-title">04 / ENCLOSURE & MECHANICAL</div>
+ <div class="item"><input type="checkbox"><label><strong>Battery Enclosure + Mounting Hardware</strong><small>Insulating enclosure, cell retention, strain relief and suitable thermal management.</small></label></div>
+ </div>
+ <p class="muted">Shopping progress is saved in this browser.</p><button class="btn secondary" onclick="resetList()">RESET CHECKLIST</button>
+</div></section>
+<section id="architecture"><div class="section-head"><div class="eyebrow">03 // ELECTRICAL ARCHITECTURE</div><h2>POWER <span class="accent">DISTRIBUTION</span></h2><p>Universal battery output and charging architecture.</p></div>
+<div class="diagram">
+ <div class="node"><strong>8 × 21700 LI-ION CELLS</strong><small>4S2P // 14.4 V nominal // 16.8 V maximum</small></div><div class="arrow">↓</div>
+ <div class="node"><strong>DALY 4S BMS</strong><small>Cell balancing and battery protection</small></div><div class="arrow">↓</div>
+ <div class="node" style="border-color:var(--orange)"><strong style="color:var(--orange)">MAIN DC FUSE</strong><small>Additional physical protection on the main positive output</small></div><div class="arrow">↓</div>
+ <div class="node"><strong>PROTECTED POWER DISTRIBUTION</strong><small>Protected battery output</small></div><div class="arrow">↓</div>
+ <div class="split">
+  <div class="node"><strong>XT30 MAIN OUTPUT</strong><small>12–16.8 V battery voltage. Universal external DC power connection.</small></div>
+  <div class="node"><strong>DFROBOT DFR0758</strong><small>Regulated 5 V USB-A / USB-C output. Shared 3 A maximum.</small></div>
+ </div><div class="arrow">↓</div>
+ <div class="split">
+  <div class="node"><strong>EXTERNAL EQUIPMENT</strong><small>Devices compatible with the battery's voltage and current limits.</small></div>
+  <div class="node"><strong>USB DEVICES</strong><small>5 V USB-powered electronics and accessories.</small></div>
+ </div>
+</div>
+<div class="warning"><h3>⚡ SEPARATE CHARGING CIRCUIT</h3><p>16.8 V CC/CV charger → panel-mounted DC barrel jack → designated DALY BMS charging terminals. Confirm whether the exact BMS uses a common-port or separate-port configuration. Do not bypass the BMS or connect the charging jack directly to arbitrary cell terminals.</p></div>
+<div class="warning"><h3>IMPORTANT: REMOVABLE CELL HOLDERS</h3><p>The eight holders provide removable access to the cells. Their contact resistance, PCB traces, electrical connections and current ratings must be verified for the intended pack current. The holders themselves do not automatically provide safe series and parallel interconnections. Include proper insulation and mechanical retention.</p></div>
+</section>
+<section id="build"><div class="section-head"><div class="eyebrow">04 // CONSTRUCTION PROTOCOL</div><h2>BUILD <span class="accent">SEQUENCE</span></h2><p>Planned assembly and validation workflow.</p></div>
+<div class="steps">
+ <div class="step"><div class="number">01</div><h3>Cell preparation</h3><p>Verify cell condition, matching, polarity and specifications.</p></div>
+ <div class="step"><div class="number">02</div><h3>Cell holders</h3><p>Install all eight PCB holders. Check contacts, retention and current capability.</p></div>
+ <div class="step"><div class="number">03</div><h3>BMS integration</h3><p>Identify all cell-sense, battery and protected output terminals from the exact DALY documentation.</p></div>
+ <div class="step"><div class="number">04</div><h3>Main fuse and XT30</h3><p>Verify fuse selection, polarity, wire gauge and XT30 current rating before connecting the main output.</p></div>
+ <div class="step"><div class="number">05</div><h3>Charging input</h3><p>Install the DC barrel socket and connect it to the correct BMS charging path.</p></div>
+ <div class="step"><div class="number">06</div><h3>USB power module</h3><p>Integrate the DFR0758 and verify regulated output voltage and load limits.</p></div>
+ <div class="step"><div class="number">07</div><h3>Voltage monitoring</h3><p>Install the voltage display and momentary push button with appropriate protection.</p></div>
+ <div class="step"><div class="number">08</div><h3>Final validation</h3><p>Perform polarity, voltage, charging, current, temperature and protection tests.</p></div>
+</div>
+<div class="warning"><h3>⚠ BATTERY SAFETY</h3><p>This pack stores approximately 187 Wh of energy. A BMS does not replace a correctly selected physical fuse. Do not solder directly to bare lithium-ion cells. Use suitable cell interconnections, insulation and mechanical retention. Have the pack assembled and inspected by a qualified battery builder if you are not trained in lithium-ion construction.</p></div>
+</section>
+<footer><div class="logo">POWER<span>CORE</span>_4S</div><p>UNIVERSAL PORTABLE BATTERY SYSTEM</p><p>187.2 Wh // 4S2P // XT30 MAIN OUTPUT // USB 5V</p><p>ENGINEERED TO POWER. BUILT TO EXPLORE.</p><p>PROJECT DESIGN DOCUMENT — NOT A VERIFIED WIRING SCHEMATIC.</p></footer>
+<script>
+const checks=[...document.querySelectorAll('#checklist input')];
+const saved=JSON.parse(localStorage.getItem('powercore-checks')||'[]');
+checks.forEach((box,i)=>{
+ box.checked=!!saved[i];
+ box.closest('.item').classList.toggle('done',box.checked);
+ box.addEventListener('change',()=>{
+  box.closest('.item').classList.toggle('done',box.checked);
+  updateProgress();
+ });
+});
+function updateProgress(){
+ const completed=checks.filter(c=>c.checked).length;
+ document.getElementById('counter').textContent=completed+' / '+checks.length;
+ document.getElementById('progress').style.width=(completed/checks.length*100)+'%';
+ localStorage.setItem('powercore-checks',JSON.stringify(checks.map(c=>c.checked)));
+}
+function resetList(){
+ if(!confirm('Reset the entire shopping checklist?'))return;
+ checks.forEach(c=>{c.checked=false;c.closest('.item').classList.remove('done');});
+ updateProgress();
+}
+updateProgress();
+</script>
+</body>
+</html>
